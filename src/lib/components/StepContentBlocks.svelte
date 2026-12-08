@@ -11,7 +11,7 @@
 </script>
 
 <div class="flex flex-col gap-4">
-	{#each content as block}
+	{#each content as block (block)}
 		{#if block.type === 'text' && block.text}
 			<article class="step-card prose max-w-none">
 				{@html sanitizeHtml(marked.parse(block.text, { async: false }))}
@@ -21,7 +21,7 @@
 				<a
 					href={block.url}
 					target="_blank"
-					rel="noopener noreferrer"
+					rel="external noopener noreferrer"
 					class="btn btn-neutral w-full"
 				>
 					<i class="fa-solid fa-arrow-up-right-from-square"></i>

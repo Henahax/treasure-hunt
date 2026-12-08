@@ -71,8 +71,7 @@
 						treasureHunt: activeHunt.id,
 						step: step.id
 					})}
-					class="step-link"
-					class:completed
+					class={['step-link', { completed }]}
 					onclick={close}
 				>
 					<span class="step-number">{index + 1}</span>
