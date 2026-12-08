@@ -64,7 +64,7 @@
 			</button>
 		</div>
 
-		<div class="step-list divide-y divide-[var(--app-color-surface)]">
+		<div class="step-list divide-y divide-(--app-color-surface)">
 			{#each unlockedSteps as { step, index, completed } (step.id)}
 				<a
 					href={resolve('/treasure-hunt/[treasureHunt]/[step]', {
