@@ -5,11 +5,17 @@ import { defineConfig } from 'vite';
 
 export default defineConfig({
 	server: {
+		port: 5173,
+		strictPort: true,
+		open: true,
 		cors: { origin: '*' }
 	},
 	plugins: [
 		tailwindcss(),
 		sveltekit({
+			serviceWorker: {
+				register: process.env.NODE_ENV === 'production'
+			},
 			compilerOptions: {
 				// Force runes mode for the project, except for libraries. Can be removed in svelte 6.
 				runes: ({ filename }) =>
