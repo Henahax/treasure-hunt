@@ -7,13 +7,13 @@
 </script>
 
 {#if treasureHunt.active}
-	<label class="flex flex-col gap-2">
+	<div class="flex w-full flex-col gap-2">
 		<span class="text-xs opacity-75">
 			{translator.translate('hunt.active')}
 		</span>
-		<div class="flex gap-2">
+		<div class="flex w-full items-center gap-2">
 			<TreasureHuntActiveContinue />
 			<TreasureHuntActiveReset hunt={treasureHunt.active} />
 		</div>
-	</label>
+	</div>
 {/if}

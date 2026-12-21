@@ -31,6 +31,18 @@ const translations = {
 			de: 'Schnitzeljagden entdecken',
 			en: 'Browse treasure hunts'
 		},
+		description: {
+			de: 'Wähle eine Tour und starte dein nächstes Abenteuer.',
+			en: 'Choose a hunt and start your next adventure.'
+		},
+		hunt: {
+			de: 'Schnitzeljagd',
+			en: 'Treasure hunt'
+		},
+		open: {
+			de: 'Öffnen',
+			en: 'Open'
+		},
 		stepsCount: {
 			de: '{count} Schritte',
 			en: '{count} steps'

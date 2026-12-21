@@ -22,11 +22,13 @@
 
 {#if canReset}
 	<button
-		class="btn btn-neutral w-fit"
+		type="button"
+		class="btn btn-neutral min-h-12 shrink-0 px-3 max-sm:size-12 max-sm:rounded-full max-sm:p-0"
 		onclick={resetActiveTreasureHunt}
+		aria-label={translator.translate('hunt.reset')}
 		title={translator.translate('hunt.reset')}
 	>
-		<i class="fa-solid fa-rotate-left"></i>
+		<i class="fa-solid fa-rotate-left text-base" aria-hidden="true"></i>
 		<span class="max-sm:hidden">{translator.translate('hunt.reset')}</span>
 	</button>
 {/if}

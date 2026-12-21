@@ -4,7 +4,6 @@
 	import { resolve } from '$app/paths';
 	import { setActiveTreasureHunt } from '#lib/state/treasure-hunt.svelte.js';
 	import { treasureHunts } from '#lib/treasure-hunt-catalog.js';
-	import shareImage from '#lib/assets/share.png';
 
 	import QRInput from '#lib/components/QRInput.svelte';
 
@@ -41,13 +40,8 @@
 		{#if codeError}<p class="text-error" role="status">{codeError}</p>{/if}
 	</form>
 
-	<a href={resolve('treasure-hunts')} class="btn btn-primary h-16 text-lg font-bold">
+	<a href={resolve('treasure-hunts')} class="btn btn-primary min-h-12 text-base font-semibold">
 		<i class="fa-regular fa-compass"></i>
 		<span>{translator.translate('nav.browse')}</span>
 	</a>
-
-	<div class="flex flex-col items-center gap-2">
-		<div>share test:</div>
-		<img src={shareImage} alt="Treasure Hunt 1" class="h-1/2 w-1/2 rounded-xl object-cover" />
-	</div>
 </div>

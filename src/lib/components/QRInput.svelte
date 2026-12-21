@@ -21,7 +21,7 @@
 <div class="flex w-full">
 	<button
 		type="button"
-		class="qr-input-scan btn btn-neutral"
+		class="qr-input-scan btn btn-neutral min-h-12"
 		aria-label={translator.translate('scanner.title')}
 		onclick={() => (isScanning = true)}
 	>
@@ -35,12 +35,12 @@
 		aria-label={inputLabel ?? translator.translate('form.codeLabel')}
 		{placeholder}
 		{required}
-		class="w-full"
+		class="min-h-12 w-full"
 	/>
 
 	<button
 		type="submit"
-		class="qr-input-submit btn btn-primary"
+		class="qr-input-submit btn btn-primary min-h-12"
 		aria-label={submitLabel ?? translator.translate('form.submit')}
 	>
 		<i class="fa-solid fa-check"></i>
