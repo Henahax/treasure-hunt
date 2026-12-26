@@ -54,10 +54,14 @@
 			<p class="text-secondary leading-relaxed">{selectedTreasureHunt.description}</p>
 		</div>
 
-		<div class="flex flex-wrap items-center gap-2">
-			<button class="btn btn-primary w-fit" onclick={startTreasureHunt} disabled={!firstStep}>
-				<i class="fa-solid fa-play" aria-hidden="true"></i>
-				<span>
+		<div class="flex w-full items-center gap-2">
+			<button
+				class="btn btn-primary h-12 min-w-0 flex-1 justify-start gap-2 px-3 text-base"
+				onclick={startTreasureHunt}
+				disabled={!firstStep}
+			>
+				<i class="fa-solid fa-play text-base" aria-hidden="true"></i>
+				<span class="text-base">
 					{translator.translate(
 						treasureHunt.active?.id === selectedTreasureHunt.id || hasProgress
 							? 'hunt.continue'
