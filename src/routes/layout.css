@@ -95,6 +95,68 @@
 		accent-color: var(--app-color-accent);
 	}
 
+	body::before,
+	body::after {
+		position: fixed;
+		inset: 0;
+		z-index: 0;
+		pointer-events: none;
+		content: '';
+	}
+
+	body::before {
+		background-image:
+			radial-gradient(1.25px 1.25px at 12% 18%, rgb(240 196 90 / 62%) 99%, transparent),
+			radial-gradient(1.25px 1.25px at 37% 72%, rgb(240 196 90 / 48%) 99%, transparent),
+			radial-gradient(1.25px 1.25px at 68% 34%, rgb(240 196 90 / 56%) 99%, transparent),
+			radial-gradient(1.25px 1.25px at 86% 81%, rgb(240 196 90 / 44%) 99%, transparent),
+			radial-gradient(1px 1px at 23% 48%, rgb(240 196 90 / 42%) 99%, transparent),
+			radial-gradient(1px 1px at 54% 12%, rgb(240 196 90 / 38%) 99%, transparent),
+			radial-gradient(1px 1px at 76% 57%, rgb(240 196 90 / 42%) 99%, transparent),
+			radial-gradient(1px 1px at 91% 29%, rgb(240 196 90 / 36%) 99%, transparent);
+		background-size: 31rem 29rem;
+		opacity: 0.65;
+		animation: treasure-dust-drift 24s linear infinite;
+	}
+
+	body::after {
+		background:
+			radial-gradient(ellipse at 18% 28%, rgb(200 150 46 / 7%), transparent 42%),
+			radial-gradient(ellipse at 82% 68%, rgb(200 150 46 / 5%), transparent 44%);
+		animation: treasure-glow-breathe 18s ease-in-out infinite alternate;
+	}
+
+	body > * {
+		position: relative;
+		z-index: 1;
+	}
+
+	@keyframes treasure-dust-drift {
+		to {
+			background-position: 31rem 29rem;
+		}
+	}
+
+	@keyframes treasure-glow-breathe {
+		to {
+			opacity: 0.55;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		body::before,
+		body::after {
+			animation: none;
+		}
+	}
+
+	@media (forced-colors: active) {
+		body::before,
+		body::after {
+			display: none;
+		}
+	}
+
 	:is(h1, h2, h3) {
 		font-family: var(--app-font-display);
 	}
