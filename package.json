@@ -37,6 +37,11 @@
 		"typescript-eslint": "^8.60.1",
 		"vite": "^8.0.16"
 	},
+	"overrides": {
+		"@tailwindcss/typography": {
+			"postcss-selector-parser": "6.1.6"
+		}
+	},
 	"dependencies": {
 		"@fontsource-variable/fraunces": "^6.0.2",
 		"@fortawesome/fontawesome-free": "^7.3.1",
