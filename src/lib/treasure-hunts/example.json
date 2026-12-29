@@ -1,5 +1,6 @@
 {
 	"id": "munich-old-town",
+	"language": "en",
 	"name": "The Mystery of the Old Town",
 	"description": "A small treasure hunt through Munich's old town. Follow the clues and find the treasure at the end.",
 	"public": true,

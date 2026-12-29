@@ -1,5 +1,6 @@
 {
 	"id": "location",
+	"language": "de",
 	"name": "Standorttest: Knödelplatz",
 	"description": "Ein Standorttest am Knödelplatz.",
 	"public": true,

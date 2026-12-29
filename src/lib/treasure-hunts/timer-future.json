@@ -1,5 +1,6 @@
 {
 	"id": "timer-future",
+	"language": "de",
 	"name": "Test: Timer Zukunft",
 	"description": "Ein Timer-Test für die Zukunft.",
 	"public": true,

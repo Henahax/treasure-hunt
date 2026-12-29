@@ -1,5 +1,6 @@
 export type TreasureHunt = {
 	id: string;
+	language: string;
 	name: string;
 	description: string;
 	public: boolean;
@@ -38,11 +39,13 @@ export const treasureHunt = $state<{
 	active: TreasureHunt | null;
 	progressLoaded: boolean;
 	completedStepsByHunt: Record<string, string[]>;
+	unlockedPrivateHuntIds: string[];
 	storageWarning: 'invalid' | 'unavailable' | null;
 }>({
 	active: null,
 	progressLoaded: false,
 	completedStepsByHunt: {},
+	unlockedPrivateHuntIds: [],
 	storageWarning: null
 });
 
@@ -68,6 +71,7 @@ export function initializeTreasureHuntState(hunts: TreasureHunt[]) {
 	}
 
 	const completedStepsByHunt: Record<string, string[]> = {};
+	const unlockedPrivateHuntIds: string[] = [];
 	let hasInvalidData = false;
 
 	if (storedState !== null) {
@@ -82,6 +86,25 @@ export function initializeTreasureHuntState(hunts: TreasureHunt[]) {
 		} else {
 			const completedSteps = storedState.completedStepsByHunt as Record<string, unknown>;
 			activeHuntId = storedState.activeHuntId as string | null;
+
+			if (storedState.unlockedPrivateHuntIds !== undefined) {
+				if (!Array.isArray(storedState.unlockedPrivateHuntIds)) {
+					hasInvalidData = true;
+				} else {
+					for (const huntId of storedState.unlockedPrivateHuntIds) {
+						if (typeof huntId !== 'string') {
+							hasInvalidData = true;
+							continue;
+						}
+						if (
+							hunts.some((candidate) => candidate.id === huntId && !candidate.public) &&
+							!unlockedPrivateHuntIds.includes(huntId)
+						) {
+							unlockedPrivateHuntIds.push(huntId);
+						}
+					}
+				}
+			}
 
 			for (const [huntId, stepIds] of Object.entries(completedSteps)) {
 				const hunt = hunts.find((candidate) => candidate.id === huntId);
@@ -115,12 +138,20 @@ export function initializeTreasureHuntState(hunts: TreasureHunt[]) {
 		treasureHunt.storageWarning = 'invalid';
 	}
 	treasureHunt.completedStepsByHunt = completedStepsByHunt;
+	treasureHunt.unlockedPrivateHuntIds = unlockedPrivateHuntIds;
 	treasureHunt.active = hunts.find((hunt) => hunt.id === activeHuntId) ?? null;
 	if (activeHuntId !== null && !treasureHunt.active) hasInvalidData = true;
 	if (hasInvalidData && treasureHunt.storageWarning === null) {
 		treasureHunt.storageWarning = 'invalid';
 	}
 	treasureHunt.progressLoaded = true;
+}
+
+export function unlockTreasureHunt(hunt: TreasureHunt) {
+	if (hunt.public || treasureHunt.unlockedPrivateHuntIds.includes(hunt.id)) return;
+
+	treasureHunt.unlockedPrivateHuntIds = [...treasureHunt.unlockedPrivateHuntIds, hunt.id];
+	persistTreasureHuntState();
 }
 
 export function setActiveTreasureHunt(hunt: TreasureHunt) {
@@ -177,7 +208,8 @@ function persistTreasureHuntState() {
 			progressStorageKey,
 			JSON.stringify({
 				activeHuntId: treasureHunt.active?.id ?? null,
-				completedStepsByHunt: treasureHunt.completedStepsByHunt
+				completedStepsByHunt: treasureHunt.completedStepsByHunt,
+				unlockedPrivateHuntIds: treasureHunt.unlockedPrivateHuntIds
 			})
 		);
 		treasureHunt.storageWarning = null;

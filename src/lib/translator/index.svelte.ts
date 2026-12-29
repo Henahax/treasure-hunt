@@ -46,6 +46,10 @@ const translations = {
 		stepsCount: {
 			de: '{count} Schritte',
 			en: '{count} steps'
+		},
+		language: {
+			de: 'Sprache: {language}',
+			en: 'Language: {language}'
 		}
 	},
 	hunt: {
@@ -171,6 +175,14 @@ const translations = {
 			de: 'Schnitzeljagd-Code',
 			en: 'Treasure hunt code'
 		},
+		codePlaceholder: {
+			de: 'Code eingeben …',
+			en: 'Enter code …'
+		},
+		scanQr: {
+			de: 'QR-Code scannen',
+			en: 'Scan QR code'
+		},
 		passwordCode: {
 			de: 'QR-Code oder Passwort',
 			en: 'QR code or password'
@@ -189,6 +201,10 @@ const translations = {
 		}
 	},
 	actions: {
+		cancel: {
+			de: 'Abbrechen',
+			en: 'Cancel'
+		},
 		openLink: {
 			de: 'Link öffnen',
 			en: 'Open link'
@@ -226,6 +242,10 @@ const translations = {
 		huntCompleted: {
 			de: 'Schnitzeljagd abgeschlossen!',
 			en: 'Treasure hunt completed!'
+		},
+		stepSolved: {
+			de: 'Gelöst!',
+			en: 'Solved!'
 		}
 	},
 	footer: {

@@ -1,9 +1,14 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import TreasureHuntActive from '#lib/components/TreasureHuntActive.svelte';
+	import { treasureHunt } from '#lib/state/treasure-hunt.svelte.js';
 	import { treasureHunts } from '#lib/treasure-hunt-catalog.js';
 	import { translator } from '#lib/translator/index.svelte.js';
-	const publicTreasureHunts = $derived(treasureHunts.filter((treasureHunt) => treasureHunt.public));
+	const visibleTreasureHunts = $derived(
+		treasureHunts.filter(
+			(hunt) => hunt.public || treasureHunt.unlockedPrivateHuntIds.includes(hunt.id)
+		)
+	);
 </script>
 
 <TreasureHuntActive />
@@ -16,112 +21,128 @@
 		<p class="text-secondary mt-1 text-sm">{translator.translate('catalog.description')}</p>
 	</div>
 
-	<div class="overflow-hidden rounded-xl border border-[var(--app-color-border)]">
-		<table class="w-full border-collapse text-sm">
-			<caption class="sr-only">{translator.translate('catalog.title')}</caption>
-			<thead class="text-muted bg-[var(--app-color-panel)] text-xs">
-				<tr>
-					<th scope="col" class="px-3 py-2.5 text-left font-semibold">
-						{translator.translate('catalog.hunt')}
-					</th>
-					<th scope="col" class="w-24 px-3 py-2.5 text-right font-semibold">
-						{translator.translate('nav.steps')}
-					</th>
-					<th scope="col" class="w-8 pr-3 pl-0 text-right font-semibold">
-						<span class="sr-only">{translator.translate('catalog.open')}</span>
-					</th>
-				</tr>
-			</thead>
-			<tbody>
-				{#each publicTreasureHunts as treasureHunt (treasureHunt.id)}
-					<tr class="hunt-row">
-						<th scope="row" class="px-3 py-2 text-left font-normal">
-							<a
-								href={resolve('/treasure-hunt/[treasureHunt]', {
-									treasureHunt: treasureHunt.id
-								})}
-								class="hunt-link inline-flex max-w-full flex-col rounded-sm"
-							>
-								<span class="font-semibold">{treasureHunt.name}</span>
-								<span class="text-muted line-clamp-1 text-xs">{treasureHunt.description}</span>
-							</a>
-						</th>
-						<td class="px-3 py-2 text-right">
-							<span
-								class="inline-flex items-center gap-1.5 rounded-full border border-purple-300/20 bg-purple-300/10 px-2 py-1 text-xs font-medium text-purple-100"
-							>
-								<i class="fa-solid fa-shoe-prints" aria-hidden="true"></i>
-								{treasureHunt.steps.length}
-							</span>
-						</td>
-						<td class="w-8 py-2 pr-3 pl-0 text-right">
-							<i
-								class="hunt-arrow fa-solid fa-chevron-right text-xs text-[var(--app-color-text-subtle)]"
-								aria-hidden="true"
-							></i>
-						</td>
-					</tr>
-				{/each}
-			</tbody>
-		</table>
-	</div>
+	<ul class="divide-y divide-(--app-color-border) overflow-hidden rounded-xl border border-(--app-color-border)">
+		{#each visibleTreasureHunts as hunt (hunt.id)}
+			<li class="hunt-item">
+				<a
+					href={resolve('/treasure-hunt/[treasureHunt]', {
+						treasureHunt: hunt.id
+					})}
+					class="hunt-link flex items-center gap-3 p-3"
+				>
+					{#if hunt.picture}
+						<img
+							src={hunt.picture}
+							alt=""
+							class="size-14 shrink-0 rounded-lg bg-(--app-color-panel) object-cover"
+							loading="lazy"
+						/>
+					{:else}
+						<span
+							class="grid size-14 shrink-0 place-items-center rounded-lg bg-(--app-color-panel) text-(--app-color-text-muted)"
+							aria-hidden="true"
+						>
+							<i class="fa-regular fa-map text-lg"></i>
+						</span>
+					{/if}
+
+					<span class="min-w-0 flex-1">
+						<span class="hunt-title flex items-center gap-1.5 text-sm font-semibold">
+							<span class="truncate">{hunt.name}</span>
+							{#if !hunt.public}
+								<i
+									class="fa-solid fa-lock-open shrink-0 text-xs text-(--app-color-accent)"
+									aria-hidden="true"
+								></i>
+							{/if}
+						</span>
+						<span class="text-muted mt-0.5 line-clamp-2 block text-xs">
+							{hunt.description}
+						</span>
+					</span>
+
+					<span class="flex shrink-0 flex-col items-stretch gap-1">
+						<span
+							class="badge-accent catalog-tag"
+							aria-label={translator.translate('catalog.language', {
+								language: hunt.language.toUpperCase()
+							})}
+							title={translator.translate('catalog.language', {
+								language: hunt.language.toUpperCase()
+							})}
+						>
+							<i class="fa-solid fa-globe" aria-hidden="true"></i>
+							{hunt.language.toUpperCase()}
+						</span>
+						<span
+							class="badge-accent catalog-tag"
+							aria-label={translator.translate('catalog.stepsCount', {
+								count: hunt.steps.length
+							})}
+							title={translator.translate('catalog.stepsCount', {
+								count: hunt.steps.length
+							})}
+						>
+							<i class="fa-solid fa-shoe-prints" aria-hidden="true"></i>
+							{hunt.steps.length}
+						</span>
+					</span>
+
+					<i
+						class="hunt-arrow fa-solid fa-chevron-right shrink-0 text-xs text-(--app-color-text-subtle)"
+						aria-hidden="true"
+					></i>
+				</a>
+			</li>
+		{/each}
+	</ul>
 </section>
 
 <style>
-	.hunt-row {
-		position: relative;
+	.catalog-tag {
+		width: 3rem;
+		justify-content: center;
+		padding: 0.125rem 0.25rem;
+		font-size: 0.65rem;
+	}
+
+	.hunt-link {
 		transition: background-color 150ms ease;
 	}
 
-	.hunt-row + .hunt-row {
-		border-top: 1px solid var(--app-color-border);
-	}
-
-	.hunt-row:hover {
+	.hunt-link:hover {
 		background-color: var(--app-color-hover);
 	}
 
-	.hunt-link::after {
-		position: absolute;
-		inset: 0;
-		content: '';
-	}
-
-	.hunt-link:hover {
-		color: var(--color-purple-200);
+	.hunt-link:hover .hunt-title {
+		color: var(--app-color-accent);
 	}
 
 	.hunt-link:focus-visible {
-		outline: none;
-	}
-
-	.hunt-link:focus-visible::after {
-		border-radius: 0.5rem;
-		outline: 2px solid var(--color-purple-300);
+		outline: 2px solid var(--app-color-accent);
 		outline-offset: -2px;
 	}
 
 	.hunt-arrow {
-		pointer-events: none;
 		transition:
 			color 150ms ease,
 			transform 150ms ease;
 	}
 
-	.hunt-row:hover .hunt-arrow,
-	.hunt-row:focus-within .hunt-arrow {
-		color: var(--color-purple-200);
+	.hunt-link:hover .hunt-arrow,
+	.hunt-link:focus-visible .hunt-arrow {
+		color: var(--app-color-accent);
 		transform: translateX(2px);
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.hunt-row,
+		.hunt-link,
 		.hunt-arrow {
 			transition: none;
 		}
 
-		.hunt-row:hover .hunt-arrow,
-		.hunt-row:focus-within .hunt-arrow {
+		.hunt-link:hover .hunt-arrow,
+		.hunt-link:focus-visible .hunt-arrow {
 			transform: none;
 		}
 	}

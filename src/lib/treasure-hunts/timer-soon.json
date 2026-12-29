@@ -1,5 +1,6 @@
 {
 	"id": "timer-soon",
+	"language": "de",
 	"name": "Test: Timer Bald",
 	"description": "Ein Timer-Test für bald.",
 	"public": true,

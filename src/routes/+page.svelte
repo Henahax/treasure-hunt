@@ -2,7 +2,7 @@
 	import { goto } from '$app/navigation';
 	import { translator } from '#lib/translator/index.svelte.js';
 	import { resolve } from '$app/paths';
-	import { setActiveTreasureHunt } from '#lib/state/treasure-hunt.svelte.js';
+	import { setActiveTreasureHunt, treasureHunt } from '#lib/state/treasure-hunt.svelte.js';
 	import { treasureHunts } from '#lib/treasure-hunt-catalog.js';
 
 	import QRInput from '#lib/components/QRInput.svelte';
@@ -35,12 +35,20 @@
 	<TreasureHuntActive />
 
 	<form class="flex flex-col gap-2" onsubmit={submitHuntCode}>
-		<span class="text-xs opacity-75">{translator.translate('form.codeLabel')}</span>
-		<QRInput bind:value={huntCode} required />
+		<label for="hunt-code" class="text-muted text-xs font-medium">
+			{translator.translate('form.codeLabel')}
+		</label>
+		<QRInput id="hunt-code" bind:value={huntCode} required />
 		{#if codeError}<p class="text-error" role="status">{codeError}</p>{/if}
 	</form>
 
-	<a href={resolve('treasure-hunts')} class="btn btn-primary min-h-12 text-base font-semibold">
+	<a
+		href={resolve('treasure-hunts')}
+		class={[
+			'btn min-h-12 text-base font-semibold',
+			treasureHunt.active ? 'btn-neutral' : 'btn-primary'
+		]}
+	>
 		<i class="fa-regular fa-compass"></i>
 		<span>{translator.translate('nav.browse')}</span>
 	</a>

@@ -4,11 +4,16 @@
 	"title": "Treasure Hunt",
 	"type": "object",
 	"additionalProperties": false,
-	"required": ["id", "name", "description", "public", "steps"],
+	"required": ["id", "language", "name", "description", "public", "steps"],
 	"properties": {
 		"id": {
 			"$ref": "#/$defs/id",
 			"description": "Unique URL-friendly identifier of the treasure hunt."
+		},
+		"language": {
+			"type": "string",
+			"pattern": "^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$",
+			"description": "Required BCP 47 language tag for the treasure hunt content, such as de or en."
 		},
 		"name": {
 			"type": "string",

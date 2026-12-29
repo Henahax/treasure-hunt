@@ -2,6 +2,10 @@
 	import { onMount } from 'svelte';
 	import { afterNavigate, onNavigate } from '$app/navigation';
 	import { page } from '$app/state';
+	import '@fontsource-variable/fraunces';
+	import '@fortawesome/fontawesome-free/css/fontawesome.min.css';
+	import '@fortawesome/fontawesome-free/css/solid.min.css';
+	import '@fortawesome/fontawesome-free/css/regular.min.css';
 	import './layout.css';
 	import favicon from '#lib/assets/favicon.svg';
 
@@ -12,6 +16,9 @@
 	import { treasureHunts } from '#lib/treasure-hunt-catalog.js';
 
 	let { children } = $props();
+	const isHome = $derived(page.route.id === '/');
+	const isBrowse = $derived(page.route.id === '/treasure-hunts');
+	const isTreasureHuntOverview = $derived(page.route.id === '/treasure-hunt/[treasureHunt]');
 	const isTreasureHuntStep = $derived(page.route.id === '/treasure-hunt/[treasureHunt]/[step]');
 	onMount(() => initializeTreasureHuntState(treasureHunts));
 
@@ -50,13 +57,6 @@
 <svelte:head>
 	<title>{translator.translate('app.title')}</title>
 	<link rel="icon" href={favicon} />
-	<link
-		rel="stylesheet"
-		href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
-		integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
-		crossorigin="anonymous"
-		referrerpolicy="no-referrer"
-	/>
 </svelte:head>
 
 <header class="flex px-4">
@@ -72,7 +72,11 @@
 		</a>
 		<ul>
 			<li class="sm:hidden">
-				<a href={resolve('/')} class="btn btn-ghost btn-menu">
+				<a
+					href={resolve('/')}
+					class="btn btn-ghost btn-menu"
+					aria-current={isHome ? 'page' : undefined}
+				>
 					<i class="fa-solid fa-house"></i>
 					<span>{translator.translate('nav.home')}</span>
 				</a>
@@ -86,6 +90,10 @@
 							treasureHunt: treasureHunt.active.id
 						})}
 						class="btn btn-ghost btn-menu"
+						aria-current={isTreasureHuntOverview &&
+						page.params.treasureHunt?.toLowerCase() === treasureHunt.active.id
+							? 'page'
+							: undefined}
 					>
 						<i class="fa-solid fa-play"></i>
 						<span>{translator.translate('nav.continue')}</span>
@@ -98,7 +106,11 @@
 				{/if}
 			</li>
 			<li>
-				<a href={resolve('treasure-hunts')} class="btn btn-ghost btn-menu">
+				<a
+					href={resolve('treasure-hunts')}
+					class="btn btn-ghost btn-menu"
+					aria-current={isBrowse ? 'page' : undefined}
+				>
 					<i class="fa-regular fa-compass"></i>
 					<span>{translator.translate('nav.browse')}</span>
 				</a>
@@ -118,7 +130,7 @@
 		</p>
 	{/if}
 
-	<section id="content" class="flex w-full grow flex-col justify-center gap-4">
+	<section id="content" class="flex w-full grow flex-col justify-start gap-4 py-2">
 		{@render children()}
 	</section>
 
@@ -154,17 +166,28 @@
 	}
 
 	:global(header .btn-menu) {
-		gap: 0.125rem;
+		gap: 0.25rem;
 		flex-direction: column;
 		width: 100%;
+		height: 100%;
+		padding-block: 0.625rem;
+		padding-inline: 0.5rem;
+		line-height: 1;
+		border-radius: 0;
 	}
 
 	:global(header .btn-menu i) {
 		font-size: 1.25rem;
+		line-height: 1;
 	}
 
 	:global(header .btn-menu span) {
 		font-size: 0.75rem;
+		line-height: 1;
+	}
+
+	:global(header .btn-menu[aria-current='page']) {
+		color: var(--app-color-accent);
 	}
 
 	@media (width < 40rem) {
@@ -174,7 +197,7 @@
 
 		header {
 			position: sticky;
-			padding: 0;
+			padding: 0 0 env(safe-area-inset-bottom);
 			bottom: 0;
 
 			border-bottom: none;

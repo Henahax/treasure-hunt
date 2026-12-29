@@ -5,7 +5,8 @@
 		getNextTreasureHuntStep,
 		isStepCompleted,
 		setActiveTreasureHunt,
-		treasureHunt
+		treasureHunt,
+		unlockTreasureHunt
 	} from '#lib/state/treasure-hunt.svelte.js';
 	import ResetActiveTreasureHunt from '#lib/components/TreasureHuntActiveReset.svelte';
 	import { treasureHunts } from '#lib/treasure-hunt-catalog.js';
@@ -21,6 +22,11 @@
 		selectedTreasureHunt?.steps.some((step) => isStepCompleted(selectedTreasureHunt, step.id)) ??
 			false
 	);
+
+	$effect(() => {
+		if (!treasureHunt.progressLoaded || !selectedTreasureHunt) return;
+		unlockTreasureHunt(selectedTreasureHunt);
+	});
 
 	async function startTreasureHunt() {
 		if (!selectedTreasureHunt) return;
@@ -56,7 +62,7 @@
 
 		<div class="flex w-full items-center gap-2">
 			<button
-				class="btn btn-primary h-12 min-w-0 flex-1 justify-start gap-2 px-3 text-base"
+				class="btn btn-primary h-12 min-w-0 flex-1 gap-2 px-3 text-base"
 				onclick={startTreasureHunt}
 				disabled={!firstStep}
 			>

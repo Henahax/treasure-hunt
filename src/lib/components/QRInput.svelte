@@ -1,75 +1,72 @@
 <script lang="ts">
+	import { tick } from 'svelte';
 	import { translator } from '#lib/translator/index.svelte.js';
 	import QRScanner from '#lib/components/QRScanner.svelte';
 
 	let {
 		value = $bindable(''),
+		id,
 		inputLabel,
 		placeholder,
 		submitLabel,
 		required = false
 	}: {
 		value?: string;
+		id?: string;
 		inputLabel?: string;
 		placeholder?: string;
 		submitLabel?: string;
 		required?: boolean;
 	} = $props();
+
+	let inputElement = $state<HTMLInputElement>();
 	let isScanning = $state(false);
+	const resolvedLabel = $derived(inputLabel ?? translator.translate('form.codeLabel'));
+	const resolvedPlaceholder = $derived(placeholder ?? translator.translate('form.codePlaceholder'));
+	const resolvedSubmitLabel = $derived(submitLabel ?? translator.translate('form.submit'));
+
+	async function handleScanResult(scannedCode: string) {
+		value = scannedCode;
+		isScanning = false;
+		await tick();
+		inputElement?.form?.requestSubmit();
+	}
 </script>
 
-<div class="flex w-full">
+<div class="flex w-full gap-2">
 	<button
 		type="button"
-		class="qr-input-scan btn btn-neutral min-h-12"
-		aria-label={translator.translate('scanner.title')}
+		class="btn btn-neutral min-h-12 shrink-0 max-sm:size-12 max-sm:p-0"
+		aria-label={translator.translate('form.scanQr')}
+		title={translator.translate('form.scanQr')}
 		onclick={() => (isScanning = true)}
 	>
-		<i class="fa-solid fa-qrcode"></i>
+		<i class="fa-solid fa-qrcode" aria-hidden="true"></i>
 		<span class="max-sm:hidden">{translator.translate('form.scan')}</span>
 	</button>
 
 	<input
+		bind:this={inputElement}
 		bind:value
+		{id}
 		type="text"
-		aria-label={inputLabel ?? translator.translate('form.codeLabel')}
-		{placeholder}
+		aria-label={id ? undefined : resolvedLabel}
+		placeholder={resolvedPlaceholder}
 		{required}
-		class="min-h-12 w-full"
+		class="min-h-12 min-w-0 flex-1"
 	/>
 
 	<button
 		type="submit"
-		class="qr-input-submit btn btn-primary min-h-12"
-		aria-label={submitLabel ?? translator.translate('form.submit')}
+		class="btn btn-primary min-h-12 shrink-0 max-sm:size-12 max-sm:p-0"
+		aria-label={resolvedSubmitLabel}
+		title={resolvedSubmitLabel}
 	>
-		<i class="fa-solid fa-check"></i>
-		<span class="max-sm:hidden">{submitLabel ?? translator.translate('form.submit')}</span>
+		<span class="max-sm:hidden">{resolvedSubmitLabel}</span>
+		<i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
 	</button>
 </div>
 
 {#if isScanning}
-	<QRScanner
-		onresult={(scannedCode) => {
-			value = scannedCode;
-			isScanning = false;
-		}}
-		onclose={() => (isScanning = false)}
-	/>
+	<QRScanner onresult={handleScanResult} onclose={() => (isScanning = false)} />
 {/if}
-
-<style>
-	button.qr-input-scan {
-		border-top-right-radius: 0;
-		border-bottom-right-radius: 0;
-	}
-
-	input {
-		border-radius: 0;
-	}
-
-	button.qr-input-submit {
-		border-top-left-radius: 0;
-		border-bottom-left-radius: 0;
-	}
-</style>

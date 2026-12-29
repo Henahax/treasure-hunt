@@ -109,8 +109,10 @@ function isStep(value: unknown): value is TreasureHunt['steps'][number] {
 function isTreasureHunt(value: unknown): value is TreasureHunt {
 	if (
 		!isRecord(value) ||
-		!hasOnlyKeys(value, ['id', 'name', 'description', 'public', 'picture', 'steps']) ||
+		!hasOnlyKeys(value, ['id', 'language', 'name', 'description', 'public', 'picture', 'steps']) ||
 		!isId(value.id) ||
+		!isNonEmptyString(value.language) ||
+		!/^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/.test(value.language) ||
 		!isNonEmptyString(value.name) ||
 		typeof value.description !== 'string' ||
 		typeof value.public !== 'boolean' ||

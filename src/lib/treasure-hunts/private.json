@@ -1,5 +1,6 @@
 {
 	"id": "private",
+	"language": "de",
 	"name": "Test: Private",
 	"description": "Private Schnitzeljagd Test.",
 	"public": false,
