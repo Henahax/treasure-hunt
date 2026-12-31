@@ -14,12 +14,18 @@
 	import TreasureHuntSteps from '#lib/components/TreasureHuntSteps.svelte';
 	import { initializeTreasureHuntState, treasureHunt } from '#lib/state/treasure-hunt.svelte.js';
 	import { treasureHunts } from '#lib/treasure-hunt-catalog.js';
+	import type { LayoutProps } from './$types';
 
-	let { children } = $props();
+	let { children, data }: LayoutProps = $props();
 	const isHome = $derived(page.route.id === '/');
 	const isBrowse = $derived(page.route.id === '/treasure-hunts');
 	const isTreasureHuntOverview = $derived(page.route.id === '/treasure-hunt/[treasureHunt]');
 	const isTreasureHuntStep = $derived(page.route.id === '/treasure-hunt/[treasureHunt]/[step]');
+	const activeHunt = $derived(
+		treasureHunt.progressLoaded
+			? treasureHunt.active
+			: (treasureHunts.find((hunt) => hunt.id === data.initialActiveHuntId) ?? null)
+	);
 	onMount(() => initializeTreasureHuntState(treasureHunts));
 
 	afterNavigate(({ to }) => {
@@ -82,16 +88,16 @@
 				</a>
 			</li>
 			<li>
-				{#if treasureHunt.active && isTreasureHuntStep}
+				{#if activeHunt && isTreasureHuntStep}
 					<TreasureHuntSteps />
-				{:else if treasureHunt.active}
+				{:else if activeHunt}
 					<a
 						href={resolve('/treasure-hunt/[treasureHunt]', {
-							treasureHunt: treasureHunt.active.id
+							treasureHunt: activeHunt.id
 						})}
 						class="btn btn-ghost btn-menu"
 						aria-current={isTreasureHuntOverview &&
-						page.params.treasureHunt?.toLowerCase() === treasureHunt.active.id
+							page.params.treasureHunt?.toLowerCase() === activeHunt.id
 							? 'page'
 							: undefined}
 					>

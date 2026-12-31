@@ -30,6 +30,26 @@ export type TreasureHuntContent = {
 };
 
 const progressStorageKey = 'treasure-hunt-progress';
+const activeHuntCookie = 'active-treasure-hunt';
+const progressHuntsCookie = 'treasure-hunt-progress-hunts';
+
+function persistActiveHuntCookie() {
+	if (typeof document === 'undefined') return;
+
+	const cookieValue = treasureHunt.active ? encodeURIComponent(treasureHunt.active.id) : '';
+	const maxAge = treasureHunt.active ? 31_536_000 : 0;
+	const secure = window.location.protocol === 'https:' ? '; Secure' : '';
+	document.cookie = `${activeHuntCookie}=${cookieValue}; Max-Age=${maxAge}; Path=/; SameSite=Lax${secure}`;
+}
+
+function persistProgressHuntsCookie() {
+	if (typeof document === 'undefined') return;
+
+	const huntIds = Object.keys(treasureHunt.completedStepsByHunt).join(',');
+	const maxAge = huntIds ? 31_536_000 : 0;
+	const secure = window.location.protocol === 'https:' ? '; Secure' : '';
+	document.cookie = `${progressHuntsCookie}=${huntIds}; Max-Age=${maxAge}; Path=/; SameSite=Lax${secure}`;
+}
 
 function isRecord(value: unknown): value is Record<string, unknown> {
 	return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -140,6 +160,8 @@ export function initializeTreasureHuntState(hunts: TreasureHunt[]) {
 	treasureHunt.completedStepsByHunt = completedStepsByHunt;
 	treasureHunt.unlockedPrivateHuntIds = unlockedPrivateHuntIds;
 	treasureHunt.active = hunts.find((hunt) => hunt.id === activeHuntId) ?? null;
+	persistActiveHuntCookie();
+	persistProgressHuntsCookie();
 	if (activeHuntId !== null && !treasureHunt.active) hasInvalidData = true;
 	if (hasInvalidData && treasureHunt.storageWarning === null) {
 		treasureHunt.storageWarning = 'invalid';
@@ -158,6 +180,7 @@ export function setActiveTreasureHunt(hunt: TreasureHunt) {
 	if (treasureHunt.active?.id === hunt.id) return;
 
 	treasureHunt.active = hunt;
+	persistActiveHuntCookie();
 	persistTreasureHuntState();
 }
 
@@ -188,6 +211,7 @@ export function completeTreasureHuntStep(hunt: TreasureHunt, stepId: string) {
 		...treasureHunt.completedStepsByHunt,
 		[hunt.id]: [...(treasureHunt.completedStepsByHunt[hunt.id] ?? []), stepId]
 	};
+	persistProgressHuntsCookie();
 	persistTreasureHuntState();
 	return true;
 }
@@ -197,6 +221,8 @@ export function resetTreasureHuntProgress(hunt: TreasureHunt) {
 		Object.entries(treasureHunt.completedStepsByHunt).filter(([huntId]) => huntId !== hunt.id)
 	);
 	if (treasureHunt.active?.id === hunt.id) treasureHunt.active = null;
+	persistActiveHuntCookie();
+	persistProgressHuntsCookie();
 	persistTreasureHuntState();
 }
 

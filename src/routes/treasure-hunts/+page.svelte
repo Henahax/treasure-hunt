@@ -4,6 +4,14 @@
 	import { treasureHunt } from '#lib/state/treasure-hunt.svelte.js';
 	import { treasureHunts } from '#lib/treasure-hunt-catalog.js';
 	import { translator } from '#lib/translator/index.svelte.js';
+	import type { PageProps } from './$types';
+
+	let { data }: PageProps = $props();
+	const activeHunt = $derived(
+		treasureHunt.progressLoaded
+			? treasureHunt.active
+			: (treasureHunts.find((hunt) => hunt.id === data.initialActiveHuntId) ?? null)
+	);
 	const visibleTreasureHunts = $derived(
 		treasureHunts.filter(
 			(hunt) => hunt.public || treasureHunt.unlockedPrivateHuntIds.includes(hunt.id)
@@ -11,7 +19,7 @@
 	);
 </script>
 
-<TreasureHuntActive />
+<TreasureHuntActive hunt={activeHunt} />
 
 <section class="flex flex-col gap-5">
 	<div>

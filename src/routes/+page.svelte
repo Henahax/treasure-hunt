@@ -8,9 +8,16 @@
 	import QRInput from '#lib/components/QRInput.svelte';
 
 	import TreasureHuntActive from '#lib/components/TreasureHuntActive.svelte';
+	import type { PageProps } from './$types';
 
+	let { data }: PageProps = $props();
 	let huntCode = $state('');
 	let codeError = $state('');
+	const activeHunt = $derived(
+		treasureHunt.progressLoaded
+			? treasureHunt.active
+			: (treasureHunts.find((hunt) => hunt.id === data.initialActiveHuntId) ?? null)
+	);
 
 	async function submitHuntCode(event: SubmitEvent) {
 		event.preventDefault();
@@ -32,7 +39,7 @@
 <div class="flex flex-col gap-6">
 	<h1 class="text-4xl font-bold">{translator.translate('app.title')}</h1>
 
-	<TreasureHuntActive />
+	<TreasureHuntActive hunt={activeHunt} />
 
 	<form class="flex flex-col gap-2" onsubmit={submitHuntCode}>
 		<label for="hunt-code" class="text-muted text-xs font-medium">
@@ -46,7 +53,7 @@
 		href={resolve('treasure-hunts')}
 		class={[
 			'btn min-h-12 text-base font-semibold',
-			treasureHunt.active ? 'btn-neutral' : 'btn-primary'
+			activeHunt ? 'btn-neutral' : 'btn-primary'
 		]}
 	>
 		<i class="fa-regular fa-compass"></i>

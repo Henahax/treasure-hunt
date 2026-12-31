@@ -13,14 +13,32 @@
 	import { translator } from '#lib/translator/index.svelte.js';
 
 	import type { PageProps } from './$types';
-	let { params }: PageProps = $props();
+	let { params, data }: PageProps = $props();
 	const selectedTreasureHunt = $derived(
 		treasureHunts.find((hunt) => hunt.id === params.treasureHunt.toLowerCase()) ?? null
 	);
 	const firstStep = $derived(selectedTreasureHunt?.steps[0] ?? null);
+	const needsLocation = $derived(
+		selectedTreasureHunt?.steps.some((step) => step.type === 'location') ?? false
+	);
+	const recommendsCamera = $derived(
+		selectedTreasureHunt?.steps.some((step) => step.type === 'password') ?? false
+	);
 	const hasProgress = $derived(
-		selectedTreasureHunt?.steps.some((step) => isStepCompleted(selectedTreasureHunt, step.id)) ??
-			false
+		treasureHunt.progressLoaded
+			? (selectedTreasureHunt?.steps.some((step) =>
+					isStepCompleted(selectedTreasureHunt, step.id)
+				) ??
+				false)
+			: data.initialProgressHuntIds.includes(selectedTreasureHunt?.id ?? '')
+	);
+	const isActiveHunt = $derived(
+		treasureHunt.progressLoaded
+			? treasureHunt.active?.id === selectedTreasureHunt?.id
+			: data.initialActiveHuntId === selectedTreasureHunt?.id
+	);
+	const showReset = $derived(
+		treasureHunt.progressLoaded ? hasProgress || isActiveHunt : isActiveHunt
 	);
 
 	$effect(() => {
@@ -57,8 +75,65 @@
 
 		<div class="flex flex-col gap-2">
 			<h1 class="text-3xl font-bold">{selectedTreasureHunt.name}</h1>
+			<div class="flex flex-wrap items-center justify-between gap-2">
+				<span class="badge-accent">
+					<i
+						class={selectedTreasureHunt.public ? 'fa-solid fa-earth-europe' : 'fa-solid fa-lock'}
+						aria-hidden="true"
+					></i>
+					{translator.translate(
+						selectedTreasureHunt.public ? 'hunt.visibilityPublic' : 'hunt.visibilityPrivate'
+					)}
+				</span>
+				<span
+					class="badge-accent"
+					aria-label={translator.translate('catalog.language', {
+						language: selectedTreasureHunt.language.toUpperCase()
+					})}
+					title={translator.translate('catalog.language', {
+						language: selectedTreasureHunt.language.toUpperCase()
+					})}
+				>
+					<i class="fa-solid fa-globe" aria-hidden="true"></i>
+					{selectedTreasureHunt.language.toUpperCase()}
+				</span>
+			</div>
 			<p class="text-secondary leading-relaxed">{selectedTreasureHunt.description}</p>
 		</div>
+
+		{#if needsLocation || recommendsCamera}
+			<section class="step-card flex flex-col gap-2 p-3" aria-labelledby="permissions-title">
+				<h2 id="permissions-title" class="text-xs font-semibold">
+					{translator.translate('permissions.title')}
+				</h2>
+				<ul class="flex flex-col gap-1.5 text-sm">
+					{#if needsLocation}
+						<li class="flex items-center justify-between gap-3">
+							<span class="flex min-w-0 items-center gap-2">
+								<i class="fa-solid fa-location-dot text-(--app-color-accent)" aria-hidden="true"></i>
+								<span>{translator.translate('permissions.location')}</span>
+							</span>
+							<span class="badge-accent permission-status shrink-0">
+								<i class="fa-solid fa-exclamation" aria-hidden="true"></i>
+								{translator.translate('permissions.required')}
+							</span>
+						</li>
+					{/if}
+					{#if recommendsCamera}
+						<li class="flex items-center justify-between gap-3">
+							<span class="flex min-w-0 items-center gap-2">
+								<i class="fa-solid fa-camera text-(--app-color-accent)" aria-hidden="true"></i>
+								<span>{translator.translate('permissions.cameraQr')}</span>
+							</span>
+							<span class="badge-accent permission-status shrink-0">
+								<i class="fa-solid fa-plus" aria-hidden="true"></i>
+								{translator.translate('permissions.optional')}
+							</span>
+						</li>
+					{/if}
+				</ul>
+			</section>
+		{/if}
 
 		<div class="flex w-full items-center gap-2">
 			<button
@@ -69,15 +144,23 @@
 				<i class="fa-solid fa-play text-base" aria-hidden="true"></i>
 				<span class="text-base">
 					{translator.translate(
-						treasureHunt.active?.id === selectedTreasureHunt.id || hasProgress
+						isActiveHunt || hasProgress
 							? 'hunt.continue'
 							: 'hunt.start'
 					)}
 				</span>
 			</button>
-			<ResetActiveTreasureHunt hunt={selectedTreasureHunt} />
+			<ResetActiveTreasureHunt hunt={selectedTreasureHunt} show={showReset} />
 		</div>
 	</div>
 {:else}
 	<p>{translator.translate('hunt.notFound')}</p>
 {/if}
+
+<style>
+	.permission-status {
+		padding-block: 0.125rem;
+		padding-inline: 0.375rem;
+		font-size: 0.6875rem;
+	}
+</style>

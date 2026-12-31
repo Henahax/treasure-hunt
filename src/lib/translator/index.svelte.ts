@@ -73,6 +73,14 @@ const translations = {
 			de: 'Fortschritt für „{name}“ wirklich zurücksetzen?',
 			en: 'Reset progress for “{name}”?'
 		},
+		visibilityPublic: {
+			de: 'Öffentlich',
+			en: 'Public'
+		},
+		visibilityPrivate: {
+			de: 'Privat',
+			en: 'Private'
+		},
 		notFound: {
 			de: 'Diese Schnitzeljagd wurde nicht gefunden.',
 			en: 'This treasure hunt could not be found.'
@@ -80,6 +88,28 @@ const translations = {
 		back: {
 			de: 'Zur Schnitzeljagd',
 			en: 'Back to treasure hunt'
+		}
+	},
+	permissions: {
+		title: {
+			de: 'Berechtigungen',
+			en: 'Permissions'
+		},
+		required: {
+			de: 'Benötigt',
+			en: 'Required'
+		},
+		optional: {
+			de: 'Optional',
+			en: 'Optional'
+		},
+		location: {
+			de: 'Standort',
+			en: 'Location'
+		},
+		cameraQr: {
+			de: 'Kamera für QR-Codes',
+			en: 'Camera for QR codes'
 		}
 	},
 	steps: {

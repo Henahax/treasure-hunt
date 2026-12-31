@@ -1,16 +1,10 @@
 <script lang="ts">
 	import Dialog from '#lib/components/Dialog.svelte';
 	import { translator } from '#lib/translator/index.svelte.js';
-	import {
-		isStepCompleted,
-		resetTreasureHuntProgress,
-		treasureHunt
-	} from '#lib/state/treasure-hunt.svelte.js';
+	import { resetTreasureHuntProgress } from '#lib/state/treasure-hunt.svelte.js';
 	import type { TreasureHunt } from '#lib/state/treasure-hunt.svelte.js';
 
-	let { hunt }: { hunt: TreasureHunt } = $props();
-	const hasProgress = $derived(hunt.steps.some((step) => isStepCompleted(hunt, step.id)));
-	const canReset = $derived(hasProgress || treasureHunt.active?.id === hunt.id);
+	let { hunt, show = true }: { hunt: TreasureHunt; show?: boolean } = $props();
 	const dialogTitleId = $derived(`reset-title-${hunt.id}`);
 	let dialog = $state<Dialog>();
 
@@ -20,7 +14,7 @@
 	}
 </script>
 
-{#if canReset}
+{#if show}
 	<button
 		type="button"
 		class="btn btn-neutral h-12 shrink-0 px-3 text-base max-sm:size-12 max-sm:p-0"
