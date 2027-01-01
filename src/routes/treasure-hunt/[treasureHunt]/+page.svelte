@@ -145,7 +145,7 @@
 					</div>
 				{/if}
 			</div>
-			<div class="mt-2">
+			<div class="mt-4">
 				<StepContentBlocks
 					content={selectedTreasureHunt.content}
 					title={selectedTreasureHunt.name}

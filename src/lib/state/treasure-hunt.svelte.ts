@@ -76,6 +76,7 @@ export function initializeTreasureHuntState(hunts: TreasureHunt[]) {
 	let activeHuntId: string | null = null;
 	let storedState: unknown = null;
 	let savedState: string | null = null;
+	let hasInvalidData = false;
 
 	try {
 		savedState = window.localStorage.getItem(progressStorageKey);
@@ -87,13 +88,13 @@ export function initializeTreasureHuntState(hunts: TreasureHunt[]) {
 		try {
 			storedState = JSON.parse(savedState);
 		} catch {
+			hasInvalidData = true;
 			treasureHunt.storageWarning = 'invalid';
 		}
 	}
 
 	const completedStepsByHunt: Record<string, string[]> = {};
 	const unlockedPrivateHuntIds: string[] = [];
-	let hasInvalidData = false;
 
 	if (storedState !== null) {
 		if (
@@ -167,6 +168,7 @@ export function initializeTreasureHuntState(hunts: TreasureHunt[]) {
 	if (hasInvalidData && treasureHunt.storageWarning === null) {
 		treasureHunt.storageWarning = 'invalid';
 	}
+	if (hasInvalidData) persistTreasureHuntState(false);
 	treasureHunt.progressLoaded = true;
 }
 
@@ -227,7 +229,7 @@ export function resetTreasureHuntProgress(hunt: TreasureHunt) {
 	persistTreasureHuntState();
 }
 
-function persistTreasureHuntState() {
+function persistTreasureHuntState(clearWarning = true) {
 	if (typeof window === 'undefined') return;
 
 	try {
@@ -239,7 +241,7 @@ function persistTreasureHuntState() {
 				unlockedPrivateHuntIds: treasureHunt.unlockedPrivateHuntIds
 			})
 		);
-		treasureHunt.storageWarning = null;
+		if (clearWarning) treasureHunt.storageWarning = null;
 	} catch {
 		treasureHunt.storageWarning = 'unavailable';
 	}
