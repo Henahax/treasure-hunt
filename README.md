@@ -1,5 +1,15 @@
 # Treasure Hunt
 
+## Images in treasure hunts
+
+Put images that belong to a hunt in `static/treasure-hunts/<hunt-id>/`. Reference them from the hunt JSON with a root-relative URL, for example:
+
+```json
+"picture": "/treasure-hunts/forterro-buero-muenchen/buero.webp"
+```
+
+The same URL format works for image content blocks. Keep the image files in the repository alongside the hunt JSON. External HTTPS image URLs are also supported.
+
 ## Project Planning
 
 ### Technology Stack

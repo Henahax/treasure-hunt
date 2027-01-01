@@ -26,6 +26,9 @@
 			? treasureHunt.active
 			: (treasureHunts.find((hunt) => hunt.id === data.initialActiveHuntId) ?? null)
 	);
+	const isActiveHuntOverview = $derived(
+		isTreasureHuntOverview && page.params.treasureHunt?.toLowerCase() === activeHunt?.id
+	);
 	onMount(() => initializeTreasureHuntState(treasureHunts));
 
 	afterNavigate(({ to }) => {
@@ -90,6 +93,11 @@
 			<li>
 				{#if activeHunt && isTreasureHuntStep}
 					<TreasureHuntSteps />
+				{:else if activeHunt && isActiveHuntOverview}
+					<a href="#content" class="btn btn-ghost btn-menu" aria-current="page">
+						<i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+						<span>{translator.translate('nav.overview')}</span>
+					</a>
 				{:else if activeHunt}
 					<a
 						href={resolve('/treasure-hunt/[treasureHunt]', {
@@ -97,24 +105,28 @@
 						})}
 						class="btn btn-ghost btn-menu"
 						aria-current={isTreasureHuntOverview &&
-							page.params.treasureHunt?.toLowerCase() === activeHunt.id
+						page.params.treasureHunt?.toLowerCase() === activeHunt.id
 							? 'page'
 							: undefined}
 					>
-						<i class="fa-solid fa-play"></i>
+						<i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
 						<span>{translator.translate('nav.continue')}</span>
 					</a>
 				{:else}
-					<button class="btn btn-ghost btn-menu" disabled>
-						<i class="fa-regular fa-map"></i>
-						<span>{translator.translate('app.title')}</span>
-					</button>
+					<a
+						href={resolve('treasure-hunts')}
+						class="btn btn-ghost btn-menu"
+					>
+						<i class="fa-solid fa-play" aria-hidden="true"></i>
+						<span>{translator.translate('nav.start')}</span>
+					</a>
 				{/if}
 			</li>
 			<li>
 				<a
 					href={resolve('treasure-hunts')}
 					class="btn btn-ghost btn-menu"
+					title={translator.translate('nav.browse')}
 					aria-current={isBrowse ? 'page' : undefined}
 				>
 					<i class="fa-regular fa-compass"></i>

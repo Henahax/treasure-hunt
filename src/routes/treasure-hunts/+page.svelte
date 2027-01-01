@@ -29,7 +29,9 @@
 		<p class="text-secondary mt-1 text-sm">{translator.translate('catalog.description')}</p>
 	</div>
 
-	<ul class="divide-y divide-(--app-color-border) overflow-hidden rounded-xl border border-(--app-color-border)">
+	<ul
+		class="divide-y divide-(--app-color-border) overflow-hidden rounded-xl border border-(--app-color-border)"
+	>
 		{#each visibleTreasureHunts as hunt (hunt.id)}
 			<li class="hunt-item">
 				<a
@@ -65,34 +67,33 @@
 							{/if}
 						</span>
 						<span class="text-muted mt-0.5 line-clamp-2 block text-xs">
-							{hunt.description}
+							{hunt.summary}
 						</span>
-					</span>
-
-					<span class="flex shrink-0 flex-col items-stretch gap-1">
-						<span
-							class="badge-accent catalog-tag"
-							aria-label={translator.translate('catalog.language', {
-								language: hunt.language.toUpperCase()
-							})}
-							title={translator.translate('catalog.language', {
-								language: hunt.language.toUpperCase()
-							})}
-						>
-							<i class="fa-solid fa-globe" aria-hidden="true"></i>
-							{hunt.language.toUpperCase()}
-						</span>
-						<span
-							class="badge-accent catalog-tag"
-							aria-label={translator.translate('catalog.stepsCount', {
-								count: hunt.steps.length
-							})}
-							title={translator.translate('catalog.stepsCount', {
-								count: hunt.steps.length
-							})}
-						>
-							<i class="fa-solid fa-shoe-prints" aria-hidden="true"></i>
-							{hunt.steps.length}
+						<span class="mt-1 flex flex-wrap gap-1">
+							<span
+								class="badge-accent catalog-tag"
+								aria-label={translator.translate('catalog.language', {
+									language: hunt.language.toUpperCase()
+								})}
+								title={translator.translate('catalog.language', {
+									language: hunt.language.toUpperCase()
+								})}
+							>
+								<i class="fa-solid fa-globe" aria-hidden="true"></i>
+								{hunt.language.toUpperCase()}
+							</span>
+							<span
+								class="badge-accent catalog-tag"
+								aria-label={translator.translate('catalog.stepsCount', {
+									count: hunt.steps.length
+								})}
+								title={translator.translate('catalog.stepsCount', {
+									count: hunt.steps.length
+								})}
+							>
+								<i class="fa-solid fa-shoe-prints" aria-hidden="true"></i>
+								{hunt.steps.length}
+							</span>
 						</span>
 					</span>
 
@@ -108,9 +109,7 @@
 
 <style>
 	.catalog-tag {
-		width: 3rem;
-		justify-content: center;
-		padding: 0.125rem 0.25rem;
+		padding: 0.125rem 0.375rem;
 		font-size: 0.65rem;
 	}
 

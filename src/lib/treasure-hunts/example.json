@@ -2,7 +2,13 @@
 	"id": "munich-old-town",
 	"language": "en",
 	"name": "The Mystery of the Old Town",
-	"description": "A small treasure hunt through Munich's old town. Follow the clues and find the treasure at the end.",
+	"summary": "A small treasure hunt through Munich's old town. Follow the clues and find the treasure at the end.",
+	"content": [
+		{
+			"type": "text",
+			"text": "A small treasure hunt through Munich's old town. Follow the clues and find the treasure at the end."
+		}
+	],
 	"public": true,
 	"picture": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Neues_Rathaus_in_M%C3%BCnchen_-_Panorama.jpg/960px-Neues_Rathaus_in_M%C3%BCnchen_-_Panorama.jpg",
 	"steps": [

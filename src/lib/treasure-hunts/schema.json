@@ -4,7 +4,7 @@
 	"title": "Treasure Hunt",
 	"type": "object",
 	"additionalProperties": false,
-	"required": ["id", "language", "name", "description", "public", "steps"],
+	"required": ["id", "language", "name", "summary", "content", "public", "steps"],
 	"properties": {
 		"id": {
 			"$ref": "#/$defs/id",
@@ -20,18 +20,28 @@
 			"minLength": 1,
 			"description": "Displayed name of the treasure hunt."
 		},
-		"description": {
+		"summary": {
 			"type": "string",
-			"description": "Description of the treasure hunt. May contain Markdown."
+			"minLength": 1,
+			"description": "Short plain-text description shown in the treasure hunt catalog."
+		},
+		"content": {
+			"type": "array",
+			"description": "Ordered rich content blocks shown on the treasure hunt detail page.",
+			"items": {
+				"$ref": "#/$defs/content"
+			}
 		},
 		"public": {
 			"type": "boolean",
 			"description": "Whether this treasure hunt appears in the public catalog."
 		},
 		"picture": {
-			"type": "string",
-			"format": "uri",
-			"description": "Optional banner image URL."
+			"oneOf": [
+				{ "type": "string", "format": "uri", "pattern": "^https://" },
+				{ "type": "string", "pattern": "^/treasure-hunts/[^?#\\s]+" }
+			],
+			"description": "Optional banner image URL. Use an HTTPS URL or a local asset under static/treasure-hunts/."
 		},
 		"steps": {
 			"type": "array",
@@ -252,8 +262,10 @@
 					"const": "image"
 				},
 				"url": {
-					"type": "string",
-					"format": "uri"
+					"oneOf": [
+						{ "type": "string", "format": "uri", "pattern": "^https://" },
+						{ "type": "string", "pattern": "^/treasure-hunts/[^?#\\s]+" }
+					]
 				}
 			}
 		},

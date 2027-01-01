@@ -17,9 +17,17 @@ const translations = {
 			de: 'Durchsuchen',
 			en: 'Browse'
 		},
+		start: {
+			de: 'Starten',
+			en: 'Start'
+		},
 		continue: {
 			de: 'Fortsetzen',
 			en: 'Continue'
+		},
+		overview: {
+			de: 'Übersicht',
+			en: 'Overview'
 		},
 		steps: {
 			de: 'Schritte',
@@ -64,6 +72,14 @@ const translations = {
 		continue: {
 			de: 'Schnitzeljagd fortsetzen',
 			en: 'Continue treasure hunt'
+		},
+		replay: {
+			de: 'Schnitzeljagd erneut spielen',
+			en: 'Play treasure hunt again'
+		},
+		completionBack: {
+			de: 'Zur Übersicht',
+			en: 'Back to overview'
 		},
 		reset: {
 			de: 'Zurücksetzen',
@@ -142,8 +158,8 @@ const translations = {
 			en: 'Available on'
 		},
 		timeUnlocked: {
-			de: 'Dieser Schritt ist jetzt freigeschaltet.',
-			en: 'This step is now unlocked.'
+			de: 'Der festgelegte Zeitpunkt ist erreicht.',
+			en: 'The scheduled time has arrived.'
 		},
 		noneUnlocked: {
 			de: 'Es sind noch keine Schritte freigeschaltet.',
@@ -272,6 +288,22 @@ const translations = {
 		huntCompleted: {
 			de: 'Schnitzeljagd abgeschlossen!',
 			en: 'Treasure hunt completed!'
+		},
+		huntCompletedDescription: {
+			de: 'Alle Hinweise gelöst. Gut gemacht!',
+			en: 'All clues solved. Well done!'
+		},
+		progress: {
+			de: 'Fortschritt',
+			en: 'Progress'
+		},
+		completionProgressLabel: {
+			de: 'Fortschritt: 100 Prozent',
+			en: 'Progress: 100 percent'
+		},
+		completionDone: {
+			de: 'Fertig',
+			en: 'Done'
 		},
 		stepSolved: {
 			de: 'Gelöst!',

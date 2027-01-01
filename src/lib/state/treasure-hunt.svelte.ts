@@ -2,7 +2,8 @@ export type TreasureHunt = {
 	id: string;
 	language: string;
 	name: string;
-	description: string;
+	summary: string;
+	content: TreasureHuntContent[];
 	public: boolean;
 	picture?: string;
 	steps: TreasureHuntStep[];

@@ -2,7 +2,13 @@
 	"id": "location",
 	"language": "de",
 	"name": "Standorttest: Knödelplatz",
-	"description": "Ein Standorttest am Knödelplatz.",
+	"summary": "Ein Standorttest am Knödelplatz.",
+	"content": [
+		{
+			"type": "text",
+			"text": "Ein Standorttest am Knödelplatz."
+		}
+	],
 	"public": true,
 	"picture": "https://www.eventfabrik-muenchen.de/wp-content/uploads/2024/11/knoedelplatz-impressum-3.jpg",
 	"steps": [

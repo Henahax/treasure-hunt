@@ -33,6 +33,20 @@ function isHttpsUrl(value: unknown): value is string {
 	}
 }
 
+function isSafeMediaUrl(value: unknown): value is string {
+	if (isHttpsUrl(value)) return true;
+	if (typeof value !== 'string' || !value.startsWith('/treasure-hunts/')) return false;
+
+	try {
+		const url = new URL(value, 'https://treasure-hunt.local');
+		return (
+			url.origin === 'https://treasure-hunt.local' && url.pathname.startsWith('/treasure-hunts/')
+		);
+	} catch {
+		return false;
+	}
+}
+
 function isYouTubeUrl(value: unknown): value is string {
 	if (!isHttpsUrl(value)) return false;
 
@@ -53,7 +67,7 @@ function isContentBlock(value: unknown): boolean {
 				(value.text === undefined || typeof value.text === 'string')
 			);
 		case 'image':
-			return hasOnlyKeys(value, ['type', 'url']) && isHttpsUrl(value.url);
+			return hasOnlyKeys(value, ['type', 'url']) && isSafeMediaUrl(value.url);
 		case 'video':
 			return hasOnlyKeys(value, ['type', 'url']) && isYouTubeUrl(value.url);
 		default:
@@ -109,14 +123,25 @@ function isStep(value: unknown): value is TreasureHunt['steps'][number] {
 function isTreasureHunt(value: unknown): value is TreasureHunt {
 	if (
 		!isRecord(value) ||
-		!hasOnlyKeys(value, ['id', 'language', 'name', 'description', 'public', 'picture', 'steps']) ||
+		!hasOnlyKeys(value, [
+			'id',
+			'language',
+			'name',
+			'summary',
+			'content',
+			'public',
+			'picture',
+			'steps'
+		]) ||
 		!isId(value.id) ||
 		!isNonEmptyString(value.language) ||
 		!/^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/.test(value.language) ||
 		!isNonEmptyString(value.name) ||
-		typeof value.description !== 'string' ||
+		!isNonEmptyString(value.summary) ||
+		!Array.isArray(value.content) ||
+		!value.content.every(isContentBlock) ||
 		typeof value.public !== 'boolean' ||
-		(value.picture !== undefined && !isHttpsUrl(value.picture)) ||
+		(value.picture !== undefined && !isSafeMediaUrl(value.picture)) ||
 		!Array.isArray(value.steps) ||
 		value.steps.length === 0 ||
 		!value.steps.every(isStep)

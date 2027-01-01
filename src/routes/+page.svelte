@@ -2,7 +2,11 @@
 	import { goto } from '$app/navigation';
 	import { translator } from '#lib/translator/index.svelte.js';
 	import { resolve } from '$app/paths';
-	import { setActiveTreasureHunt, treasureHunt } from '#lib/state/treasure-hunt.svelte.js';
+	import {
+		isStepCompleted,
+		resetTreasureHuntProgress,
+		treasureHunt
+	} from '#lib/state/treasure-hunt.svelte.js';
 	import { treasureHunts } from '#lib/treasure-hunt-catalog.js';
 
 	import QRInput from '#lib/components/QRInput.svelte';
@@ -31,7 +35,12 @@
 		}
 
 		codeError = '';
-		setActiveTreasureHunt(hunt);
+		if (
+			treasureHunt.active?.id === hunt.id &&
+			!hunt.steps.some((step) => isStepCompleted(hunt, step.id))
+		) {
+			resetTreasureHuntProgress(hunt);
+		}
 		await goto(resolve('/treasure-hunt/[treasureHunt]', { treasureHunt: hunt.id }));
 	}
 </script>
@@ -51,6 +60,7 @@
 
 	<a
 		href={resolve('treasure-hunts')}
+		title={translator.translate('nav.browse')}
 		class={[
 			'btn min-h-12 text-base font-semibold',
 			activeHunt ? 'btn-neutral' : 'btn-primary'

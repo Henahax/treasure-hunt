@@ -1,0 +1,71 @@
+{
+	"id": "forterro-buero-muenchen",
+	"language": "de",
+	"name": "Forterro Büro München",
+	"summary": "Rätselrunde durchs Büro München mit Hinweisen, Aufgaben und Beispielpreisen.",
+	"content": [
+		{
+			"type": "text",
+			"text": "## Beschreibung\n\nEine gemeinsame Rätselrunde durchs Forterro Büro München: Folgt den Hinweisen, löst Aufgaben und kommt Schritt für Schritt ans Ziel."
+		},
+		{
+			"type": "text",
+			"text": "## Beispielregeln\n\n- Ihr könnt allein oder in Teams von bis zu drei Personen teilnehmen.\n- Folgt der Reihenfolge der Hinweise und bleibt in den freigegebenen Bereichen.\n- Lasst Arbeitsplätze, Unterlagen und Geräte unangetastet und stört den laufenden Betrieb nicht.\n- Beim Passwortschritt könnt ihr den Code eintippen oder den QR-Code scannen. Die Kamera ist dafür optional.\n- Zeigt nach dem Abschluss den Erfolgsbildschirm der organisierenden Person. Die App führt keine gemeinsame Bestenliste."
+		},
+		{
+			"type": "text",
+			"text": "## Beispielpreise\n\n| Gewinn | Beispielpreis |\n| --- | --- |\n| Hauptgewinn | Gutschein im Wert von 50 € |\n| Weitere Gewinne | Zwei Forterro-Goodie-Bags |\n\n*Regeln und Preise sind Beispiele und sollten vor dem echten Einsatz abgestimmt werden.*"
+		}
+	],
+	"public": false,
+	"picture": "https://www.masterplanplus.de/fileadmin/_processed_/0/5/csm_Highrise-One-6_Baumanagement_MasterPlan-Muenchen_890d5f51ff.jpg",
+	"steps": [
+		{
+			"id": "startzeit",
+			"title": "Startzeit",
+			"type": "time",
+			"time": 1798736400,
+			"content": [
+				{
+					"type": "text",
+					"text": "Der Startzeitpunkt ist erreicht. Wähle **Weiter**, um mit dem Passwort-Test zu beginnen."
+				}
+			]
+		},
+		{
+			"id": "passwort-test",
+			"title": "Passwort-Test",
+			"type": "password",
+			"password": "forterro",
+			"content": [
+				{
+					"type": "text",
+					"text": "Gib zum Testen des Passwortschritts **forterro** ein."
+				}
+			]
+		},
+		{
+			"id": "passwort-test-2",
+			"title": "Passwort-Test 2",
+			"type": "password",
+			"password": "forterro",
+			"content": [
+				{
+					"type": "text",
+					"text": "Gib zum Testen des Passwortschritts **forterro** ein."
+				}
+			]
+		},
+		{
+			"id": "ende",
+			"title": "Ende",
+			"type": "text",
+			"content": [
+				{
+					"type": "text",
+					"text": "Herzlichen Glückwunsch! Ihr habt das Ende erreicht.\nMeldet euch beim Admin!"
+				}
+			]
+		}
+	]
+}

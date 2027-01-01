@@ -2,6 +2,7 @@
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import ProgressBar from '#lib/components/ProgressBar.svelte';
+	import HuntCompletion from '#lib/components/HuntCompletion.svelte';
 	import StepCelebration from '#lib/components/StepCelebration.svelte';
 	import StepContentBlocks from '#lib/components/StepContentBlocks.svelte';
 	import StepLocation from '#lib/components/StepLocation.svelte';
@@ -128,60 +129,57 @@
 {#if !treasureHunt.progressLoaded}
 	<p>{translator.translate('steps.progressLoading')}</p>
 {:else if selectedTreasureHunt && selectedStep && isStepUnlocked(selectedTreasureHunt, selectedStep.id)}
-	<div class="flex flex-col gap-4">
-		<div class="flex flex-col gap-2">
-			<div class="flex items-center justify-between gap-4 text-sm">
-				<a
-					href={resolve('/treasure-hunt/[treasureHunt]', {
-						treasureHunt: selectedTreasureHunt.id
-					})}
-					class="text-secondary inline-flex min-w-0 items-center gap-1.5 hover:text-(--app-color-text)"
-				>
-					<i class="fa-solid fa-chevron-left shrink-0 text-xs" aria-hidden="true"></i>
-					<span class="truncate">{selectedTreasureHunt.name}</span>
-				</a>
-				<span class="text-muted shrink-0 tabular-nums">
-					{stepNumber + 1} / {selectedTreasureHunt.steps.length}
-				</span>
+	{#if allStepsCompleted && selectedStep.id === selectedTreasureHunt.steps.at(-1)?.id}
+		<HuntCompletion hunt={selectedTreasureHunt} />
+	{:else}
+		<div class="flex flex-col gap-4">
+			<div class="flex flex-col gap-2">
+				<div class="flex items-center justify-between gap-4 text-sm">
+					<a
+						href={resolve('/treasure-hunt/[treasureHunt]', {
+							treasureHunt: selectedTreasureHunt.id
+						})}
+						class="text-secondary inline-flex min-w-0 items-center gap-1.5 hover:text-(--app-color-text)"
+					>
+						<i class="fa-solid fa-chevron-left shrink-0 text-xs" aria-hidden="true"></i>
+						<span class="truncate">{selectedTreasureHunt.name}</span>
+					</a>
+					<span class="text-muted shrink-0 tabular-nums">
+						{stepNumber + 1} / {selectedTreasureHunt.steps.length}
+					</span>
+				</div>
+				<ProgressBar
+					value={stepNumber + 1}
+					max={selectedTreasureHunt.steps.length}
+					label={`${stepNumber + 1} / ${selectedTreasureHunt.steps.length}`}
+				/>
 			</div>
-			<ProgressBar
-				value={stepNumber + 1}
-				max={selectedTreasureHunt.steps.length}
-				label={`${stepNumber + 1} / ${selectedTreasureHunt.steps.length}`}
-			/>
-		</div>
 
-		<h1 class="text-2xl font-bold">{selectedStep.title}</h1>
+			<h1 class="text-2xl font-bold">{selectedStep.title}</h1>
 
-		{#if selectedStep.type === 'time'}
-			<StepTime time={selectedStep.time} {timeAvailable} {remainingSeconds} />
-		{/if}
+			{#if selectedStep.type === 'time'}
+				<StepTime time={selectedStep.time} {timeAvailable} {remainingSeconds} />
+			{/if}
 
-		{#if selectedStep.type !== 'time' || timeAvailable}
 			<StepContentBlocks content={selectedStep.content} title={selectedStep.title} />
-		{/if}
 
-		{#if allStepsCompleted && selectedStep.id === selectedTreasureHunt.steps.at(-1)?.id}
-			<section class="step-card flex items-center gap-3" role="status">
-				<i class="fa-solid fa-trophy text-xl text-(--app-color-accent)" aria-hidden="true"></i>
-				<p class="font-semibold">{translator.translate('messages.huntCompleted')}</p>
-			</section>
-		{:else if selectedStep.type === 'password' && !stepCompleted}
-			<StepPassword password={selectedStep.password} onSuccess={() => continueToNextStep(true)} />
-		{:else if selectedStep.type === 'location' && !stepCompleted}
-			<StepLocation location={selectedStep.location} onSuccess={() => continueToNextStep(true)} />
-		{:else if selectedStep.type === 'time' || timeAvailable}
-			<button
-				class="btn btn-primary min-h-12 w-full"
-				disabled={!timeAvailable}
-				onclick={() => continueToNextStep()}
-			>
-				{translator.translate(
-					stepNumber === selectedTreasureHunt.steps.length - 1 ? 'steps.finish' : 'steps.next'
-				)}
-			</button>
-		{/if}
-	</div>
+			{#if selectedStep.type === 'password' && !stepCompleted}
+				<StepPassword password={selectedStep.password} onSuccess={() => continueToNextStep(true)} />
+			{:else if selectedStep.type === 'location' && !stepCompleted}
+				<StepLocation location={selectedStep.location} onSuccess={() => continueToNextStep(true)} />
+			{:else if selectedStep.type === 'time' || timeAvailable}
+				<button
+					class="btn btn-primary min-h-12 w-full"
+					disabled={!timeAvailable}
+					onclick={() => continueToNextStep()}
+				>
+					{translator.translate(
+						stepNumber === selectedTreasureHunt.steps.length - 1 ? 'steps.finish' : 'steps.next'
+					)}
+				</button>
+			{/if}
+		</div>
+	{/if}
 
 	{#if celebrating}
 		<StepCelebration

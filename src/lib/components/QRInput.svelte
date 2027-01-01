@@ -50,6 +50,9 @@
 		bind:value
 		{id}
 		type="text"
+		autocorrect="off"
+		autocapitalize="none"
+		spellcheck={false}
 		aria-label={id ? undefined : resolvedLabel}
 		placeholder={resolvedPlaceholder}
 		{required}
